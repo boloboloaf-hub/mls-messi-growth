@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A vivid, source-led look at Lionel Messi's impact on MLS attendance, tickets, jerseys, streaming and global star power.">
+  <meta name="theme-color" content="#09090b">
+  <title>Global Star Power | Messi x MLS</title>
+
+<style>
+  :root{--ink:#09090b;--muted:#66636b;--pink:#ff2a85;--pink-soft:#f7b5cd;--paper:#fff8fb;--line:#eadce3;--white:#fff}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Impact,"Arial Narrow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .site-header{position:sticky;top:0;z-index:10;background:var(--ink);color:var(--white);border-bottom:4px solid var(--pink)}
+  .nav-wrap{width:min(1200px,calc(100% - 36px));min-height:70px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:22px}
+  .brand{font-size:15px;line-height:1;text-decoration:none;letter-spacing:.07em;font-weight:950}
+  .brand b{color:var(--pink);font-size:20px}
+  .nav-links{display:flex;gap:7px;overflow-x:auto}
+  .nav-links a{padding:10px 13px;border-radius:999px;color:#eee;font:750 12px/1.1 Arial,sans-serif;text-decoration:none;white-space:nowrap}
+  .nav-links a:hover,.nav-links a[aria-current=page]{background:var(--pink);color:#fff}
+  main{min-height:70vh}
+  .wrap{width:min(1120px,calc(100% - 38px));margin:auto}
+  .hero{position:relative;overflow:hidden;padding:70px 0 42px}
+  .hero-home{min-height:565px;background:var(--ink);color:var(--white)}
+  .hero-home:before{content:"";position:absolute;inset:auto -12% -40% 24%;height:90%;background:radial-gradient(ellipse at center,rgba(255,42,133,.25),transparent 65%);pointer-events:none}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:20px}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--pink);font:900 11px/1 Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase}
+  .eyebrow:before{content:"";width:23px;height:4px;background:currentColor}
+  h1,h2,h3,p{margin-top:0}
+  h1{max-width:780px;margin:17px 0;font-size:clamp(48px,8vw,100px);line-height:.88;letter-spacing:-.045em;text-transform:uppercase}
+  h1 .pink{color:var(--pink)}
+  h2{margin:8px 0 10px;font-size:clamp(27px,4vw,43px);line-height:.98;text-transform:uppercase;letter-spacing:-.025em}
+  h3{margin:0 0 8px;font-size:20px;text-transform:uppercase}
+  p{font:15px/1.7 Arial,sans-serif;color:#414047}
+  .hero-home p{max-width:560px;color:#d9d4da;font-size:17px}
+  .hero-art{width:min(100%,440px);justify-self:center;filter:drop-shadow(0 26px 34px rgba(255,42,133,.23));transform:rotate(2deg)}
+  .hero-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .button{display:inline-flex;align-items:center;gap:9px;padding:13px 18px;background:var(--pink);border:2px solid var(--pink);border-radius:4px;color:#fff;font:900 12px Arial,sans-serif;letter-spacing:.07em;text-decoration:none;text-transform:uppercase;transition:transform .18s,background .18s}
+  .button:hover{transform:translateY(-3px);background:#d90062}
+  .button-outline{background:transparent;color:#fff;border-color:#fff}
+  .section-hero{padding:55px 0 18px}
+  .section-hero h1{font-size:clamp(44px,7vw,76px)}
+  .dek{max-width:780px;color:#514c54;font-size:17px}
+  .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:25px 0 35px}
+  .kpi{position:relative;min-height:145px;padding:19px;border:1px solid var(--line);border-top:5px solid var(--pink);background:#fff;box-shadow:0 10px 26px rgba(15,8,14,.06);text-align:left;cursor:pointer;transition:transform .2s,box-shadow .2s}
+  .kpi:hover,.kpi:focus-visible{transform:translateY(-4px);box-shadow:0 18px 34px rgba(15,8,14,.12);outline:2px solid var(--pink)}
+  .kpi-label{font:900 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .kpi-value{display:block;margin:10px 0 6px;font-size:clamp(29px,4vw,44px);line-height:.94}
+  .kpi-note{font:12px/1.45 Arial,sans-serif;color:#746e76}
+  .kpi-detail{display:none;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font:12px/1.5 Arial,sans-serif}
+  .kpi[aria-expanded=true] .kpi-detail{display:block}
+  .kpi-detail a{color:#bd0757;font-weight:700}
+  .section{padding:22px 0 35px}
+  .section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:15px}
+  .section-head p{max-width:540px;margin:0;color:var(--muted);font-size:13px}
+  .chart-card{padding:10px 12px 0;border:1px solid var(--line);background:#fff;box-shadow:0 12px 35px rgba(15,8,14,.06)}
+  .plotly-graph-div{width:100%!important}
+  .chart-caption{display:flex;gap:7px;flex-direction:column;padding:11px 15px 15px;border-top:1px solid #f1e7ec;color:var(--muted);font:11px/1.55 Arial,sans-serif}
+  .chart-caption a,.source-list a{color:#ad064f;font-weight:750}
+  .insight{margin:14px 0;padding:16px 18px;border-left:5px solid var(--pink);background:#fff;font:14px/1.65 Arial,sans-serif}
+  .insight strong{color:var(--ink)}
+  .callout-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 28px}
+  .callout{padding:20px;border:1px solid var(--line);background:#fff}
+  .callout-number{display:block;margin:6px 0;color:var(--pink);font-size:clamp(28px,5vw,47px);line-height:.95}
+  .callout p{margin:0;font-size:13px}
+  .source-list{padding:0;list-style:none;font:12px/1.8 Arial,sans-serif}
+  .source-list li{margin:4px 0}
+  .source-note{padding:14px 16px;border:1px solid #f4c5d8;background:#fff0f6;color:#514650;font:12px/1.65 Arial,sans-serif}
+  .jersey-note{color:#aaa;font:12px Arial,sans-serif}
+  .site-footer{margin-top:28px;padding:25px 0;background:var(--ink);color:#eee}
+  .footer-inner{width:min(1120px,calc(100% - 38px));margin:auto;display:flex;justify-content:space-between;gap:20px;font:11px/1.6 Arial,sans-serif}
+  .footer-inner a{color:var(--pink-soft)}
+  .hero-footer{color:#aaa}
+  .timeline-key{font:12px/1.6 Arial,sans-serif;color:var(--muted)}
+  @media(max-width:760px){.nav-wrap{align-items:flex-start;flex-direction:column;gap:8px;padding:12px 0}.nav-links{width:100%;padding-bottom:2px}.hero-grid{grid-template-columns:1fr}.hero-home{padding-top:48px}.hero-art{max-height:300px;width:auto}.hero-grid h1{font-size:clamp(51px,12vw,80px)}.section-head,.footer-inner{align-items:flex-start;flex-direction:column}.kpis{grid-template-columns:1fr}.kpi{min-height:125px}.callout-grid{grid-template-columns:1fr}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+
+  <script src="https://cdn.plot.ly/plotly-4.1.1.min.js"></script>
+</head><body>
+  <header class="site-header"><div class="nav-wrap">
+      <a class="brand" href="index.html">MLS <b>×</b> MESSI <span style="color:#f7b5cd">IMPACT / NO. 10</span></a>
+      <nav class="nav-links" aria-label="Main navigation"><a href="index.html">Home</a><a href="tickets.html">Ticket demand</a><a href="fans.html">Jerseys &amp; new fans</a><a href="stars.html" aria-current="page">Global star power</a></nav>
+    </div></header>
+  <main>
+<div class="wrap">
+  <section class="section-hero"><div class="eyebrow">03 · Global star power</div>
+    <h1>One icon.<br><span style="color:#ff2a85">More icons.</span></h1>
+    <p class="dek">Messi's arrival gave MLS an unmistakable global spotlight. The years that followed brought more internationally renowned players to North American clubs.</p>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="eyebrow">A selected timeline · 2023–2026</div><h2>Big names, new badges</h2></div>
+      <p>Hover each year for players and clubs. This is a curated set of high-profile international arrivals, not a complete transfer census.</p>
+    </div>
+    <div class="chart-card"><div style="height:440px; width:100%;">                            <div id="global-star-timeline" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("global-star-timeline")) {                    Plotly.newPlot(                        "global-star-timeline",                        [{"customdata":[[["Sergio Busquets \u00b7 Inter Miami","Jordi Alba \u00b7 Inter Miami"]],[["Luis Su\u00e1rez \u00b7 Inter Miami","Olivier Giroud \u00b7 LAFC","Marco Reus \u00b7 LA Galaxy"]],[["Thomas M\u00fcller \u00b7 Vancouver Whitecaps","Son Heung-min \u00b7 LAFC"]],[["Antoine Griezmann \u00b7 Orlando City","Robert Lewandowski \u00b7 Chicago Fire","Casemiro \u00b7 Inter Miami","James Rodr\u00edguez \u00b7 Minnesota United"]]],"hovertemplate":"First MLS season: %{x}\u003cbr\u003eSelected arrivals: %{y}\u003cbr\u003e%{customdata[0]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":["#F7B5CD","#FF2A85","#F7B5CD","#FF2A85"],"line":{"color":"#09090B","width":1}},"text":["2","3","2","4"],"textfont":{"color":"#09090B","size":12},"textposition":"outside","x":[2023,2024,2025,2026],"y":[2,3,2,4],"type":"bar"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"title":{"text":"A star-studded arrival timeline\u003cbr\u003e\u003csup\u003eIllustrative set of internationally renowned players joining MLS after Messi's 2023 arrival.\u003c\u002fsup\u003e","font":{"family":"Impact, Arial Narrow, sans-serif","size":22,"color":"#09090B"},"x":0.02,"xanchor":"left"},"showlegend":false,"height":440,"xaxis":{"title":{"text":"First MLS season"},"dtick":1},"yaxis":{"title":{"text":"Players in this selected list"},"dtick":1,"rangemode":"tozero","gridcolor":"#f0e5eb"},"margin":{"l":25,"r":28,"t":100,"b":55},"font":{"family":"Arial, sans-serif","color":"#09090B","size":12},"hoverlabel":{"font":{"color":"#FFFFFF"},"bgcolor":"#09090B"},"autosize":true,"paper_bgcolor":"#FFFFFF","plot_bgcolor":"#FFFFFF","hovermode":"closest"},                        {"responsive": true, "displaylogo": false}                    )                };            </script>        </div>
+      <div class="chart-caption"><span>Player names and first MLS seasons are illustrative examples drawn from club and MLS coverage; the list is not exhaustive.</span><span>Sources: <a href="https://www.mlssoccer.com/news/mls-announces-top-25-selling-jerseys" target="_blank" rel="noopener noreferrer">MLS: 2023 top-selling jerseys</a> · <a href="https://www.mlssoccer.com/news/sergio-busquets-signs-with-inter-miami" target="_blank" rel="noopener noreferrer">MLS: Sergio Busquets signs with Inter Miami</a> · <a href="https://www.mlssoccer.com/news/reports-luis-suarez-to-reunite-with-lionel-messi-at-inter-miami" target="_blank" rel="noopener noreferrer">MLS: Luis Suárez joins Inter Miami for 2024</a> · <a href="https://www.mlssoccer.com/news/olivier-giroud-signs-for-lafc-reunites-with-hugo-lloris" target="_blank" rel="noopener noreferrer">MLS: Olivier Giroud signs for LAFC</a> · <a href="https://www.mlssoccer.com/news/la-galaxy-sign-german-star-marco-reus" target="_blank" rel="noopener noreferrer">MLS: Marco Reus signs with LA Galaxy</a> · <a href="https://news.google.com/search?q=site%3Amlssoccer.com+Thomas+M%C3%BCller+Son+Heung-min+MLS+sign" target="_blank" rel="noopener noreferrer">MLS: Thomas Müller and Son Heung-min coverage</a> · <a href="https://www.mlssoccer.com/news/griezmann-lewandowski-more-11-biggest-mls-newcomers-this-summer" target="_blank" rel="noopener noreferrer">MLS: Major newcomers in the 2026 summer window</a> · <a href="https://www.mlssoccer.com/news/mls-restart-26-players-to-know-for-the-2026-season" target="_blank" rel="noopener noreferrer">MLS: Players to know for the 2026 season</a></span></div>
+    </div>
+  </section>
+  <div class="callout-grid">
+    <article class="callout"><div class="eyebrow">2023–2024 · Miami core</div><h3>Familiar teammates</h3><p>Sergio Busquets and Jordi Alba joined Inter Miami in 2023; Luis Suárez followed for the 2024 season. Their shared Barcelona history made the reunion a global storyline.</p><p style="margin-top:12px"><a href="https://www.mlssoccer.com/news/sergio-busquets-signs-with-inter-miami" target="_blank" rel="noopener noreferrer">MLS: Sergio Busquets signs with Inter Miami</a></p></article>
+    <article class="callout"><div class="eyebrow">Across the league</div><h3>Stars beyond Miami</h3><p>Olivier Giroud, Marco Reus, Thomas Müller, and Son Heung-min are among the marquee international arrivals shown here; the 2026 intake added further high-profile names.</p><p style="margin-top:12px"><a href="https://www.mlssoccer.com/news/olivier-giroud-signs-for-lafc-reunites-with-hugo-lloris" target="_blank" rel="noopener noreferrer">MLS: Olivier Giroud signs for LAFC</a> · <a href="https://www.mlssoccer.com/news/la-galaxy-sign-german-star-marco-reus" target="_blank" rel="noopener noreferrer">MLS: Marco Reus signs with LA Galaxy</a> · <a href="https://news.google.com/search?q=site%3Amlssoccer.com+Thomas+M%C3%BCller+Son+Heung-min+MLS+sign" target="_blank" rel="noopener noreferrer">MLS: Thomas Müller and Son Heung-min coverage</a> · <a href="https://www.mlssoccer.com/news/griezmann-lewandowski-more-11-biggest-mls-newcomers-this-summer" target="_blank" rel="noopener noreferrer">MLS: Major newcomers in the 2026 summer window</a></p></article>
+  </div>
+  <div class="source-note"><strong>Interpretation:</strong> “Following Messi” describes timing, not a proven causal chain. Player recruitment has many drivers, including club ambition, salary rules, sporting projects, and personal choices.</div>
+</div></main>
+  <footer class="site-footer"><div class="footer-inner">
+    <div>MESSI × MLS · Evidence over hype.<br>Reported outcomes are associations, not proof of cause.</div>
+    <div>Sources linked beside each chart. <a href="https://github.com/boloboloaf-hub/mls-messi-growth">Project repository</a></div>
+  </div></footer>
+  <script>
+  document.querySelectorAll(".kpi").forEach(card=>card.addEventListener("click",()=>{
+    const expanded=card.getAttribute("aria-expanded")==="true";
+    card.setAttribute("aria-expanded",String(!expanded));
+  }));
+  </script>
+</body></html>

@@ -1,26 +1,25 @@
-# The MLS Matchbook
+# Messi × MLS: The Impact
 
-A static, match-level study of MLS scoring and Lionel Messi's arrival in the league. The site covers completed matches from 2017 through 2025 and is generated into `docs/`.
+A source-led, interactive static site about Lionel Messi's impact on Major League Soccer beyond the pitch. The design takes its cues from Inter Miami's pink No. 10 shirt.
 
 ## Build
 
-Install Python 3 with `pandas` and `plotly`, then run:
+Install Python 3 and Plotly, then run:
 
 ```sh
-python build_site.py
+python3 -m pip install plotly
+python3 build_site.py
 ```
 
-The builder reads the checked-in `mls_matches.csv` and creates six pages:
+The generator writes four pages into `docs/`:
 
-- `docs/index.html` — executive overview and league trends
-- `docs/scoring-xg.html` — observed goals, expected goals and finishing margins
-- `docs/messi-impact.html` — Inter Miami before/after July 21, 2023
-- `docs/clubs-dynamics.html` — club attack, defense and home-field patterns
-- `docs/explorer.html` — interactive team, season and match-record explorer
-- `docs/about.html` — author, project links and data source
+- `docs/index.html` — bold landing page with interactive impact cards
+- `docs/tickets.html` — selected reported ticket-price and attendance milestones
+- `docs/fans.html` — jersey rankings, MLS Season Pass sign-ups, and limits on new-fan estimates
+- `docs/stars.html` — selected high-profile international arrivals from 2023–2026
 
-## Data and scope
+## Evidence and interpretation
 
-`mls_matches.csv` contains 4,088 completed match records, 12,124 goals and 2,504 matches with complete paired xG, across nine seasons from 2017 through 2025. It combines the Major League Soccer rows from a 2023-01-01 archive of FiveThirtyEight's Club Soccer Predictions SPI match file with completed 2023–2025 MLS scoreboard events from ESPN. All-Star games are excluded.
+The site uses published MLS attendance figures and jersey rankings, reported MLS Season Pass subscription analytics, and published player-signing coverage. It does not derive ticket, merchandise, streaming, or transfer figures from `mls_matches.csv`, and no chart uses simulated observations. Sources are linked next to each chart and claim.
 
-Scores cover 2017–2025. Paired expected goals are available for 2,504 matches in the FiveThirtyEight archive (2017–2022); the ESPN supplement has no xG values. The site reports this limitation and does not impute missing xG. The comparisons are descriptive and do not establish that Messi, venue, or any other factor caused a change in results.
+Public sources do not provide jersey unit counts or a verified number of people who became new U.S. soccer fans because of Messi. The site uses the published jersey rank and subscription sign-ups as observable signals, not as proxies for individual fan conversion. The star timeline is a curated set, not a complete transfer census. These documented outcomes are descriptive and do not establish that Messi alone caused them.
